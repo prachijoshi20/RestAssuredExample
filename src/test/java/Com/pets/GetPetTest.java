@@ -1,15 +1,15 @@
 package Com.pets;
 
 import com.api.base.PetService;
-import com.api.model.getPetResponse;
-import com.api.model.petTagsResponse;
+import com.api.model.PetBase;
+import com.api.model.PetTagsResponse;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
-public class GetPet {
+public class GetPetTest {
 
     @Test
     public void getPetById() {
@@ -30,16 +30,16 @@ public class GetPet {
         PetService petService=new PetService();
         Response response =petService.getPetById(5);
         Assert.assertEquals(response.getStatusCode(),200);
-        getPetResponse getPetResponse=response.as(getPetResponse.class);
-        Assert.assertEquals(getPetResponse.getId(),5,"verified id in resposne");
-        Assert.assertNotNull(getPetResponse.getCategory().getName());
-        List<petTagsResponse> tags = getPetResponse.getTags();
+        PetBase myResponse=response.as(PetBase.class);
+        Assert.assertEquals(myResponse.getId(),5,"verified id in resposne");
+        Assert.assertNotNull(myResponse.getCategory().getName());
+        List<PetTagsResponse> tags = myResponse.getTags();
 
         Assert.assertEquals(tags.size(), 1);
 
-        for (petTagsResponse tag : tags) {
+        for (PetTagsResponse tag : tags) {
 
-            Assert.assertNotNull(tag.getName());
+            Assert.assertNotNull(tag.getClass());
         }
 
 

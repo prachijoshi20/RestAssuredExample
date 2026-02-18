@@ -1,8 +1,8 @@
 package Com.api.test;
 
 import com.api.base.AuthService;
-import com.api.model.loginRequest;
-import com.api.model.loginResponse;
+import com.api.model.LloginRequest;
+import com.api.model.LoginResponse;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -15,23 +15,23 @@ public class LoginAPITest {
     @Test
     public void Validlogin() throws Exception
     {
-        loginRequest request= new loginRequest("testprachi","test1234");
+        LloginRequest request= new LloginRequest("testprachi","test1234");
 
         AuthService authService=new AuthService();
         Response resp= authService.login(request);
         //System.out.println(resp.prettyPrint());
         Assert.assertEquals(resp.getStatusCode(),200);
-        loginResponse loginResponse=resp.as(loginResponse.class);
+        LoginResponse loginResponse=resp.as(LoginResponse.class);
         Assert.assertNotNull(loginResponse.getToken());
         Assert.assertEquals(loginResponse.getEmail(),"testprachi@test.com");
 
         //2nd API
-        loginRequest request1= new loginRequest("testprachi","test1234");
+        LloginRequest request1= new LloginRequest("testprachi","test1234");
         AuthService authServic1e=new AuthService();
         Response resp1= authService.login(request);
         //System.out.println(resp1.prettyPrint());
         Assert.assertEquals(resp1.getStatusCode(),200);
-        loginResponse loginResponse1=resp.as(loginResponse.class);
+        LoginResponse loginResponse1=resp.as(LoginResponse.class);
 
         //compare 2 json
         ObjectMapper objectMapper = new ObjectMapper();

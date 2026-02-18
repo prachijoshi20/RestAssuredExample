@@ -1,11 +1,18 @@
 package com.api.model;
 
-public class petTagsResponse {
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class PetTagsResponse {
 
     private int id;
     private String name;
 
-    public petTagsResponse(int id, String name) {
+/*    public petTagsResponse(int id, String name) {
         this.id = id;
         this.name = name;
     }
@@ -28,5 +35,5 @@ public class petTagsResponse {
 
     public void setName(String name) {
         this.name = name;
-    }
+    }*/
 }

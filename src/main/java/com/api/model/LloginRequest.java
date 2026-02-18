@@ -1,10 +1,10 @@
 package com.api.model;
 
-public class loginRequest {
+public class LloginRequest {
     private String username;
     private String password;
 
-    public loginRequest(String username, String password) {
+    public LloginRequest(String username, String password) {
         this.username = username;
         this.password = password;
     }

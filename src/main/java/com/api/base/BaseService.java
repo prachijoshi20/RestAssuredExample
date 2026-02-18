@@ -23,5 +23,10 @@ public class BaseService {
     {
         return given().baseUri(baseURL).pathParams("Id", Id).when().get(endpoint+"/{Id}");
     }
+
+    public Response putRequest(String baseURL,Object payload, String endpoint)
+    {
+        return given().baseUri(baseURL).contentType(ContentType.JSON).body(payload).put(endpoint);
+    }
 }
 

@@ -2,9 +2,9 @@ package com.api.model;
 
 import java.util.List;
 
-public class loginResponse {
+public class LoginResponse {
 
-    public  loginResponse()
+    public LoginResponse()
     {
 
     }
@@ -59,7 +59,7 @@ public class loginResponse {
         return roles;
     }
 
-    public loginResponse(String token, String type, int id, String username, String email, List<String> roles) {
+    public LoginResponse(String token, String type, int id, String username, String email, List<String> roles) {
         this.token = token;
         this.type = type;
         this.id = id;

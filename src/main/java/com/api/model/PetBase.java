@@ -1,17 +1,25 @@
 package com.api.model;
 
-import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.SuperBuilder;
 
-public class getPetResponse {
+import java.util.List;
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@SuperBuilder
+public class PetBase {
    private  int id;
    private String Name;
    private List<String> photoUrls;
    private String Status;
-   private petCategoryResponse category;
-   private List<petTagsResponse> tags;
+   private PetCategoryResponse category;
+   private List<PetTagsResponse> tags;
 
 
-    public  getPetResponse()
+   /* public  getPetResponse()
     {
 
     }
@@ -71,5 +79,5 @@ public class getPetResponse {
 
     public void setTags(List<petTagsResponse> tags) {
         this.tags = tags;
-    }
+    }*/
 }
